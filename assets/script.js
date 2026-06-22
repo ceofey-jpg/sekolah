@@ -136,4 +136,110 @@ document.addEventListener('DOMContentLoaded', function(){
       })
     }
   }
+
+  // Dashboard scripts
+  function initDashboard(){
+    const students = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]').length
+    const teachers = JSON.parse(localStorage.getItem('teachers')||'null')
+    const classes = JSON.parse(localStorage.getItem('classes')||'null')
+    const announcements = JSON.parse(localStorage.getItem('announcements')||'[]')
+
+    const teachersCount = Array.isArray(teachers) ? teachers.length : 4
+    const classesCount = Array.isArray(classes) ? classes.length : 12
+
+    const elStudents = document.getElementById('stat-students')
+    const elTeachers = document.getElementById('stat-teachers')
+    const elClasses = document.getElementById('stat-classes')
+    const elAnnouncements = document.getElementById('stat-announcements')
+
+    if(elStudents) elStudents.textContent = students
+    if(elTeachers) elTeachers.textContent = teachersCount
+    if(elClasses) elClasses.textContent = classesCount
+    if(elAnnouncements) elAnnouncements.textContent = announcements.length
+
+    // Render announcements
+    const listEl = document.getElementById('announcements-list')
+    if(listEl){
+      listEl.innerHTML = ''
+      announcements.slice().reverse().forEach((a, idx)=>{
+        const item = document.createElement('div')
+        item.className = 'card'
+        item.style.marginBottom = '10px'
+        item.innerHTML = `<strong>${a.title}</strong><p style="color:var(--muted)">${new Date(a.createdAt).toLocaleString()}</p><p>${a.body}</p><button data-index="${announcements.length-1-idx}" class="btn" style="margin-top:8px">Hapus</button>`
+        listEl.appendChild(item)
+      })
+
+      listEl.addEventListener('click', (ev)=>{
+        const t = ev.target
+        if(t.tagName==='BUTTON' && t.dataset.index!=null){
+          const i = Number(t.dataset.index)
+          const all = JSON.parse(localStorage.getItem('announcements')||'[]')
+          all.splice(i,1)
+          localStorage.setItem('announcements', JSON.stringify(all))
+          initDashboard()
+        }
+      })
+    }
+
+    // Announcement form
+    const annForm = document.getElementById('announcement-form')
+    if(annForm){
+      annForm.addEventListener('submit', (e)=>{
+        e.preventDefault()
+        const fd = new FormData(annForm)
+        const title = fd.get('title')
+        const body = fd.get('body')
+        const all = JSON.parse(localStorage.getItem('announcements')||'[]')
+        all.push({title,body,createdAt:new Date().toISOString()})
+        localStorage.setItem('announcements', JSON.stringify(all))
+        annForm.reset()
+        initDashboard()
+      })
+    }
+
+    const clearBtn = document.getElementById('clear-announcements')
+    if(clearBtn){
+      clearBtn.addEventListener('click', ()=>{
+        if(confirm('Hapus semua pengumuman?')){
+          localStorage.removeItem('announcements')
+          initDashboard()
+        }
+      })
+    }
+
+    const exportStudents = document.getElementById('export-students')
+    if(exportStudents){
+      exportStudents.addEventListener('click', ()=>{
+        const items = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]')
+        if(!items.length){ alert('Tidak ada data siswa.'); return }
+        const blob = new Blob([JSON.stringify(items, null, 2)], {type:'application/json'})
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'students.json'
+        document.body.appendChild(a)
+        a.click(); a.remove(); URL.revokeObjectURL(url)
+      })
+    }
+
+    const exportAnnouncements = document.getElementById('export-announcements')
+    if(exportAnnouncements){
+      exportAnnouncements.addEventListener('click', ()=>{
+        const items = JSON.parse(localStorage.getItem('announcements')||'[]')
+        if(!items.length){ alert('Tidak ada pengumuman.'); return }
+        const blob = new Blob([JSON.stringify(items, null, 2)], {type:'application/json'})
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = 'announcements.json'
+        document.body.appendChild(a)
+        a.click(); a.remove(); URL.revokeObjectURL(url)
+      })
+    }
+  }
+
+  // Auto-init dashboard if present
+  if(document.getElementById('stat-students') || document.getElementById('announcements-list')){
+    initDashboard()
+  }
 })

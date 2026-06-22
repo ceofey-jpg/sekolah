@@ -59,6 +59,17 @@ body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gra
 .file-list{margin-top:8px}
 .card input[type=file]{background:#fff;padding:8px;border-radius:8px}
 
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:12px}
+.stat-card{background:linear-gradient(180deg,#fff,#f8fbff);padding:18px;border-radius:12px;text-align:center;box-shadow:0 6px 18px rgba(11,18,32,0.04)}
+.stat-card h3{font-size:1.75rem;margin:0}
+
+@media (max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  .stats-grid{grid-template-columns:1fr}
+}
+
 @media (max-width:900px){
   .hero-inner{flex-direction:column}
   .grid-3{grid-template-columns:1fr}

@@ -22,5 +22,7 @@ File utama:
 Halaman tambahan:
 
 - `ppdb.html` — Form pendaftaran siswa baru (PPDB). Data disimpan di `localStorage` dan dapat diunduh sebagai JSON.
+ - `ppdb.html` — Form pendaftaran siswa baru (PPDB). Data disimpan di `localStorage` dan dapat diunduh sebagai JSON.
+ - `dashboard.html` — Dashboard sederhana: statistik siswa, guru, kelas, dan pengumuman.
 
 Silakan minta perubahan layout, warna, atau fitur tambahan.

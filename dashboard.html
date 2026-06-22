@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard - Sekolah Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Sekolah Modern</a>
+        <nav class="site-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="ppdb.html">PPDB</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Dashboard</h1>
+          <p>Statistik singkat dan pengumuman.</p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3 id="stat-students">0</h3>
+              <p>Siswa Terdaftar</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="stat-teachers">0</h3>
+              <p>Guru</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="stat-classes">0</h3>
+              <p>Kelas</p>
+            </div>
+            <div class="stat-card">
+              <h3 id="stat-announcements">0</h3>
+              <p>Pengumuman</p>
+            </div>
+          </div>
+
+          <section style="margin-top:24px">
+            <div class="card">
+              <h2>Pengumuman</h2>
+              <form id="announcement-form" style="margin-bottom:12px">
+                <label>Judul
+                  <input type="text" name="title" required>
+                </label>
+                <label>Isi
+                  <textarea name="body" rows="3" required></textarea>
+                </label>
+                <div style="display:flex;gap:8px">
+                  <button class="btn primary" type="submit">Tambah Pengumuman</button>
+                  <button type="button" id="clear-announcements" class="btn">Hapus Semua</button>
+                </div>
+              </form>
+
+              <div id="announcements-list"></div>
+            </div>
+          </section>
+
+          <div style="margin-top:16px;display:flex;gap:8px">
+            <button id="export-students" class="btn">Eksport Siswa (JSON)</button>
+            <button id="export-announcements" class="btn">Eksport Pengumuman</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Sekolah Modern.</p>
+      </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+  </body>
+</html>
