@@ -19,4 +19,8 @@ File utama:
 - `assets/styles.css`
 - `assets/script.js`
 
+Halaman tambahan:
+
+- `ppdb.html` — Form pendaftaran siswa baru (PPDB). Data disimpan di `localStorage` dan dapat diunduh sebagai JSON.
+
 Silakan minta perubahan layout, warna, atau fitur tambahan.

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PPDB - Pendaftaran Siswa Baru</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html">Sekolah Modern</a>
+        <nav class="site-nav">
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="index.html#about">Tentang</a></li>
+            <li><a href="index.html#programs">Program</a></li>
+            <li><a href="index.html#contact">Kontak</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h1>Pendaftaran Siswa Baru (PPDB)</h1>
+          <p>Silakan isi formulir pendaftaran berikut. Semua field bertanda * wajib diisi.</p>
+
+          <form id="ppdb-form" class="card" enctype="multipart/form-data">
+            <label>NISN *
+              <input type="text" name="nisn" required>
+            </label>
+
+            <label>Nama Lengkap *
+              <input type="text" name="fullname" required>
+            </label>
+
+            <label>Tempat Lahir *
+              <input type="text" name="birth_place" required>
+            </label>
+
+            <label>Tanggal Lahir *
+              <input type="date" name="birth_date" required>
+            </label>
+
+            <label>Jenis Kelamin *
+              <select name="gender" required>
+                <option value="">Pilih...</option>
+                <option value="L">Laki-laki</option>
+                <option value="P">Perempuan</option>
+              </select>
+            </label>
+
+            <label>Agama
+              <input type="text" name="religion">
+            </label>
+
+            <label>Alamat *
+              <textarea name="address" rows="3" required></textarea>
+            </label>
+
+            <label>Nama Orang Tua *
+              <input type="text" name="parent_name" required>
+            </label>
+
+            <label>Nomor Telepon *
+              <input type="tel" name="phone" required>
+            </label>
+
+            <label>Asal Sekolah
+              <input type="text" name="school_origin">
+            </label>
+
+            <label>Upload Berkas (KTP/KK/Rapor, max 5 file)
+              <input type="file" name="files" id="ppdb-files" multiple>
+            </label>
+
+            <div id="file-list" class="file-list"></div>
+
+            <div style="display:flex;gap:12px;margin-top:12px;">
+              <button type="submit" class="btn primary">Kirim Pendaftaran</button>
+              <button type="button" id="download-json" class="btn">Unduh JSON</button>
+            </div>
+          </form>
+
+          <div id="ppdb-messages" style="margin-top:12px"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Sekolah Modern.</p>
+      </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+  </body>
+</html>
