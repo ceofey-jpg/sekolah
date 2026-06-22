@@ -66,6 +66,11 @@ body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:linear-gra
 @media (max-width:900px){
   .stats-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+table th, table td{padding:8px}
+table th{color:var(--muted);font-weight:600}
+select.status-select{padding:6px;border-radius:8px;border:1px solid #e6edf6}
+.btn.small{padding:6px 8px;font-size:0.9rem}
 @media (max-width:480px){
   .stats-grid{grid-template-columns:1fr}
 }

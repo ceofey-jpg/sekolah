@@ -86,8 +86,16 @@ document.addEventListener('DOMContentLoaded', function(){
       const limited = files.slice(0,5)
       const filesData = await readFilesAsBase64(limited)
 
+      // Generate registration number and status
+      const existing = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]')
+      const seq = existing.length + 1
+      const datePart = new Date().toISOString().slice(0,10).replace(/-/g,'')
+      const regNumber = `PPDB-${datePart}-${String(seq).padStart(4,'0')}`
+
       const submission = {
         id: 'ppdb-' + Date.now(),
+        regNumber,
+        status: 'Pending',
         submittedAt: new Date().toISOString(),
         nisn: data.get('nisn'),
         fullname: data.get('fullname'),
@@ -112,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function(){
       }
 
       const msg = document.getElementById('ppdb-messages')
-      msg.textContent = 'Pendaftaran berhasil disimpan secara lokal. Anda dapat mengunduh data JSON.'
+      msg.innerHTML = `Pendaftaran berhasil disimpan. Nomor pendaftaran Anda: <strong>${regNumber}</strong>. Status: <strong>Pending</strong>. Anda dapat mengunduh data JSON dari dashboard.`
       ppdbForm.reset()
       fileListEl.innerHTML = ''
     })
@@ -220,6 +228,74 @@ document.addEventListener('DOMContentLoaded', function(){
         document.body.appendChild(a)
         a.click(); a.remove(); URL.revokeObjectURL(url)
       })
+    }
+
+    // Render applicants list
+    const applicantsContainer = document.getElementById('applicants-container')
+    if(applicantsContainer){
+      const applicants = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]')
+      if(!applicants.length){
+        applicantsContainer.innerHTML = '<p>Tidak ada pendaftar.</p>'
+      }else{
+        const table = document.createElement('table')
+        table.style.width='100%'
+        table.style.borderCollapse='collapse'
+        table.innerHTML = `
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid #e6edf6">
+              <th>Nomor</th><th>Nama</th><th>Tgl Daftar</th><th>Status</th><th>Aksi</th>
+            </tr>
+          </thead>
+        `
+        const tbody = document.createElement('tbody')
+        applicants.slice().reverse().forEach((a, idx)=>{
+          const tr = document.createElement('tr')
+          tr.style.borderBottom='1px solid #f1f5f9'
+          tr.innerHTML = `
+            <td style="padding:8px">${a.regNumber||''}</td>
+            <td style="padding:8px">${a.fullname||''}</td>
+            <td style="padding:8px">${new Date(a.submittedAt).toLocaleString()}</td>
+            <td style="padding:8px">${a.status||'Pending'}</td>
+            <td style="padding:8px">
+              <select data-reg="${a.regNumber}" class="status-select">
+                <option value="Pending" ${a.status==='Pending'?'selected':''}>Pending</option>
+                <option value="Diterima" ${a.status==='Diterima'?'selected':''}>Diterima</option>
+                <option value="Ditolak" ${a.status==='Ditolak'?'selected':''}>Ditolak</option>
+              </select>
+              <button data-reg="${a.regNumber}" class="btn small export-applicant" style="margin-left:8px">Unduh</button>
+            </td>
+          `
+          tbody.appendChild(tr)
+        })
+        table.appendChild(tbody)
+        applicantsContainer.innerHTML = ''
+        applicantsContainer.appendChild(table)
+
+        // Handle status change and export
+        applicantsContainer.addEventListener('change', (ev)=>{
+          const s = ev.target
+          if(s.classList && s.classList.contains('status-select')){
+            const reg = s.dataset.reg
+            const all = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]')
+            const idx = all.findIndex(x=>x.regNumber===reg)
+            if(idx>-1){ all[idx].status = s.value; localStorage.setItem('ppdb_submissions', JSON.stringify(all)); initDashboard() }
+          }
+        })
+
+        applicantsContainer.addEventListener('click', (ev)=>{
+          const t = ev.target
+          if(t.classList && t.classList.contains('export-applicant')){
+            const reg = t.dataset.reg
+            const all = JSON.parse(localStorage.getItem('ppdb_submissions')||'[]')
+            const item = all.find(x=>x.regNumber===reg)
+            if(!item){ alert('Data tidak ditemukan'); return }
+            const blob = new Blob([JSON.stringify(item, null, 2)], {type:'application/json'})
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement('a')
+            a.href = url; a.download = `${reg}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+          }
+        })
+      }
     }
 
     const exportAnnouncements = document.getElementById('export-announcements')

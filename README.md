@@ -24,5 +24,7 @@ Halaman tambahan:
 - `ppdb.html` — Form pendaftaran siswa baru (PPDB). Data disimpan di `localStorage` dan dapat diunduh sebagai JSON.
  - `ppdb.html` — Form pendaftaran siswa baru (PPDB). Data disimpan di `localStorage` dan dapat diunduh sebagai JSON.
  - `dashboard.html` — Dashboard sederhana: statistik siswa, guru, kelas, dan pengumuman.
+ - PPDB sekarang menyertakan `nomor pendaftaran` otomatis (format `PPDB-YYYYMMDD-XXXX`) dan `status` (Pending/Diterima/Ditolak).
+ - Di `dashboard.html` ada daftar pendaftar untuk melihat dan mengubah status, serta mengunduh data pendaftar individual.
 
 Silakan minta perubahan layout, warna, atau fitur tambahan.
