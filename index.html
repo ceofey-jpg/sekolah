@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sekolah Modern - Beranda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">Sekolah Modern</a>
+        <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="site-nav" id="site-nav">
+          <ul>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#programs">Program</a></li>
+            <li><a href="#teachers">Guru</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <h1>Membangun Masa Depan dengan Pendidikan Berkualitas</h1>
+            <p>Kami menyediakan lingkungan belajar inovatif, inklusif, dan berfokus pada pengembangan kompetensi abad ke-21.</p>
+            <p><a class="btn primary" href="#contact">Daftar Sekarang</a></p>
+          </div>
+          <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000&auto=format&fit=crop&ixlib=rb-4.0.3&s=6a0d6d9e2dbd1a8d6e0b1f9c4b8b7f0a" alt="Belajar bersama"/>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <h2>Tentang Kami</h2>
+          <p>Kami adalah sekolah yang mengintegrasikan kurikulum nasional dengan proyek berbasis pembelajaran dan pengembangan karakter. Fasilitas lengkap, guru berpengalaman, dan fokus pada literasi digital.</p>
+        </div>
+      </section>
+
+      <section id="programs" class="section bg-light">
+        <div class="container">
+          <h2>Program Unggulan</h2>
+          <div class="grid grid-3">
+            <article class="card">
+              <h3>STEM & Koding</h3>
+              <p>Program intensif sains, teknologi, teknik, dan matematika plus kurikulum pemrograman untuk semua jenjang.</p>
+            </article>
+            <article class="card">
+              <h3>Kreativitas & Seni</h3>
+              <p>Mendorong ekspresi seni, desain, dan literasi media agar siswa menjadi komunikator yang percaya diri.</p>
+            </article>
+            <article class="card">
+              <h3>Karakter & Kepemimpinan</h3>
+              <p>Kegiatan ekstrakurikuler dan program kepemimpinan untuk membangun tanggung jawab sosial.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="teachers" class="section">
+        <div class="container">
+          <h2>Tim Pengajar</h2>
+          <div class="grid grid-4">
+            <div class="teacher">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b7b7b6b6e5d0b1a2f3f" alt="Guru 1">
+              <h4>Bu Siti</h4>
+              <p>Guru Matematika</p>
+            </div>
+            <div class="teacher">
+              <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc123" alt="Guru 2">
+              <h4>Pak Budi</h4>
+              <p>Guru IPA</p>
+            </div>
+            <div class="teacher">
+              <img src="https://images.unsplash.com/photo-1545996124-8dff2b1c9e2a?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=def456" alt="Guru 3">
+              <h4>Bu Rina</h4>
+              <p>Guru Bahasa</p>
+            </div>
+            <div class="teacher">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi789" alt="Guru 4">
+              <h4>Pak Agus</h4>
+              <p>Guru Seni</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section bg-accent">
+        <div class="container">
+          <h2>Kontak & Pendaftaran</h2>
+          <div class="grid grid-2">
+            <form id="contact-form" class="card contact-form">
+              <label>Nama
+                <input type="text" name="name" required>
+              </label>
+              <label>Email
+                <input type="email" name="email" required>
+              </label>
+              <label>Pesan
+                <textarea name="message" rows="4"></textarea>
+              </label>
+              <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+
+            <div class="card contact-info">
+              <h3>Alamat</h3>
+              <p>Jalan Pendidikan No. 10, Kota Contoh</p>
+              <h3>Telepon</h3>
+              <p>+62 812-3456-7890</p>
+              <h3>Email</h3>
+              <p>info@sekolahmodern.sch.id</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Sekolah Modern. Semua hak dilindungi.</p>
+      </div>
+    </footer>
+
+    <script src="assets/script.js"></script>
+  </body>
+</html>
